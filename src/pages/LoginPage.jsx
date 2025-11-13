@@ -1,0 +1,49 @@
+import {useState} from 'react'
+import {motion} from "framer-motion";
+import {Mail, Loader , Lock} from "lucide-react";
+import {Link} from "react-router-dom";
+import Input from '../component/Input';
+import { useAuthStore } from '../store/authStore';
+
+
+export default function LoginPage() {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const { isLoading, login , error} = useAuthStore()
+
+    const handleLogin = async (e) => {
+        e.preventDefault();
+        await login(email, password);
+    }
+
+  return (
+    <motion.div
+        initial={{opacity:0, y:20}}
+        animate={{opacity:1, y:0}}
+        transition={{duration:0.5}}
+        className="max-w-md w-full bg-gray-800 bg-opacity-50 backdrop-filter backdrop-blur-xl rounded-2xl p-8 shadow-xl overflow-hidden">
+        <div className='text-3xl font-bold mb-6 text-center bg-linear-to-r from-green-400 to-emerald-500 text-white bg-clip-text'>
+            <h2>Welcome Back</h2>
+        </div>
+        <form onSubmit={handleLogin}>
+            <Input icon={Mail} type="email" value={email} onChange={(e)=> setEmail(e.target.value)} placeholder="Your email"/>
+            <Input icon={Lock} type="password" value={password} onChange={(e)=> setPassword(e.target.value)} placeholder="Your password"/>
+            <div className='flex items-center mb-3'>
+                <Link className='text-sm text-green-400 hover:underline' to={"/forgot-password"}>Forgot your password?</Link>
+            </div> 
+            {error && <p className="text-red-500 text-sm mb-3">{error}</p>}
+            <motion.button type="submit" className="mt-5 w-full py-3 px-4 bg-linear-to-r from-green-500 to-emerald-600 font-bold rounded-lg shadow-lg hover:from-green-600 hover:to-emerald-700 focus:outline-none focus:ring-2 text-white focus:ring-green-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition duration-200"
+                whileHover={{scale: 1.02}}
+                whileTap={{scale: 0.98}}>
+                {isLoading ? (<Loader className='mx-auto animate-spin' />) : ("Log In")}
+            </motion.button>
+            <div className='px-8 py-4 bg-gray-900 bg-opacity-50 flex justify-center rounded-2xl mt-4'>
+            <p className='text-sm text-gray-400'>Do not have an account? {" "}
+                <Link className='text-sm text-green-400 hover:underline' to={"/signup"}>Sign Up</Link>
+            </p>
+            </div> 
+
+        </form>
+    </motion.div>
+  )
+}
