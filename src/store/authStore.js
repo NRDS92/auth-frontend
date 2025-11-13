@@ -2,7 +2,10 @@ import {create} from 'zustand';
 import axios from 'axios';
 
 
-const API_URL = 'http://localhost:4000/api/auth';
+const API = axios.create({
+  baseURL: import.meta.env.VITE_API_URL
+});
+export default API;
 axios.defaults.withCredentials = true;
 
 export const useAuthStore = create((set) => ({
